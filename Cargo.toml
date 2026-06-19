@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = [
+    "xdp-pshred-router",
+    "xdp-pshred-router-common",
+    "xdp-pshred-router-ebpf",
+    "xtask",
+]
+default-members = ["xdp-pshred-router", "xdp-pshred-router-common"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+aya = { git = "https://github.com/aya-rs/aya", default-features = false }
+aya-build = { git = "https://github.com/aya-rs/aya", default-features = false }
+aya-ebpf = { git = "https://github.com/aya-rs/aya", default-features = false }
+
+anyhow = { version = "1", default-features = false }
+cargo_metadata = { version = "0.23", default-features = false }
+clap = { version = "4.5", default-features = false, features = ["derive", "std"] }
+env_logger = { version = "0.11", default-features = false }
+libc = { version = "0.2", default-features = false }
+log = { version = "0.4", default-features = false }
+network-types = { version = "0.2" }
+tokio = { version = "1.40", default-features = false, features = ["macros", "rt-multi-thread", "signal", "time"] }
+which = { version = "6", default-features = false }
+
+[profile.release.package.xdp-pshred-router-ebpf]
+debug = 2
+codegen-units = 1
+strip = false
